@@ -22,12 +22,15 @@ struct RenameView: View {
     let title: Text
     var renameAction: (String) -> Void
 
-    @State private var name: String = ""
+    // Xcode 27's @State macro: an initial value given in an initializer needs
+    // the declaration to carry none, or the assignment no longer compiles
+    // (macOS 27 Golden Gate Release Notes, SwiftUI, 105893279).
+    @State private var name: String
     @Environment(\.dismiss) private var dismiss
 
     init(_ title: LocalizedStringKey, name: String, renameAction: @escaping (String) -> Void) {
         self.title = Text(title)
-        self._name = State(initialValue: name)
+        self.name = name
         self.renameAction = renameAction
     }
 
