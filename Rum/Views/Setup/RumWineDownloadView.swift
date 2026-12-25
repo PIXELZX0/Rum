@@ -65,7 +65,8 @@ struct RumWineDownloadView: View {
         .frame(width: 400, height: 200)
         .onAppear {
             Task {
-                if let url: URL = URL(string: "https://github.com/PIXELZX0/Rum/releases/latest/download/Libraries.tar.gz") {
+                let libraries = "https://github.com/PIXELZX0/Rum/releases/latest/download/Libraries.tar.gz"
+                if let url = URL(string: libraries) {
                     downloadTask = URLSession(configuration: .ephemeral).downloadTask(with: url) { url, _, _ in
                         Task.detached {
                             await MainActor.run {
