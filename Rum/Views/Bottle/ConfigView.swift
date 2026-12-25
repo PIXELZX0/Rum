@@ -36,6 +36,7 @@ struct ConfigView: View {
     @State private var retinaModeLoadingState: LoadingState = .loading
     @State private var dpiConfigLoadingState: LoadingState = .loading
     @State private var dpiSheetPresented: Bool = false
+    @State private var wineConfigPresented: Bool = false
     @AppStorage("wineSectionExpanded") private var wineSectionExpanded: Bool = true
     @AppStorage("dxvkSectionExpanded") private var dxvkSectionExpanded: Bool = true
     @AppStorage("metalSectionExpanded") private var metalSectionExpanded: Bool = true
@@ -116,6 +117,11 @@ struct ConfigView: View {
                         }
                     }
                 }
+                SettingItemView(title: "config.wineSettings", loadingState: .success) {
+                    Button("config.inspect") {
+                        wineConfigPresented = true
+                    }
+                }
             }
             Section("config.title.dxvk", isExpanded: $dxvkSectionExpanded) {
                 Toggle(isOn: $bottle.settings.dxvk) {
@@ -156,38 +162,8 @@ struct ConfigView: View {
         .animation(.rumDefault, value: wineSectionExpanded)
         .animation(.rumDefault, value: dxvkSectionExpanded)
         .animation(.rumDefault, value: metalSectionExpanded)
-        .bottomBar {
-            HStack {
-                Spacer()
-                Button("config.controlPanel") {
-                    Task(priority: .userInitiated) {
-                        do {
-                            try await Wine.control(bottle: bottle)
-                        } catch {
-                            print("Failed to launch control")
-                        }
-                    }
-                }
-                Button("config.regedit") {
-                    Task(priority: .userInitiated) {
-                        do {
-                            try await Wine.regedit(bottle: bottle)
-                        } catch {
-                            print("Failed to launch regedit")
-                        }
-                    }
-                }
-                Button("config.winecfg") {
-                    Task(priority: .userInitiated) {
-                        do {
-                            try await Wine.cfg(bottle: bottle)
-                        } catch {
-                            print("Failed to launch winecfg")
-                        }
-                    }
-                }
-            }
-            .padding()
+        .sheet(isPresented: $wineConfigPresented) {
+            WineConfigView(bottle: bottle)
         }
         .navigationTitle("tab.config")
         .onAppear {
