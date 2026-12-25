@@ -101,7 +101,9 @@ struct ContentView: View {
                 }
             }
 
-            if !RumWineInstaller.isRumWineInstalled() {
+            // Rosetta too: upgrading to macOS 27.0 removes it, and the x86_64
+            // Wine then fails every launch with "Bad CPU type in executable".
+            if !RumWineInstaller.isRumWineInstalled() || !Rosetta2.isRosettaInstalled {
                 showSetup = true
             }
             let task = Task.detached {

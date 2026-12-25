@@ -17,6 +17,7 @@
 //
 
 import SwiftUI
+import os.log
 import RumKit
 
 struct RosettaView: View {
@@ -88,19 +89,25 @@ struct RosettaView: View {
     func checkOrInstall() async {
         if Rosetta2.isRosettaInstalled {
             installing = false
-            sleep(2)
+            try? await Task.sleep(for: .seconds(2))
             proceed()
-        } else {
-            do {
-                successful = try await Rosetta2.installRosetta()
-                installing = false
-                try await Task.sleep(for: .seconds(2))
-                proceed()
-            } catch {
-                successful = false
-                installing = false
-            }
+            return
         }
+
+        do {
+            successful = try await Rosetta2.installRosetta()
+        } catch {
+            Logger.wineKit.error("Failed to install Rosetta: \(error)")
+            successful = false
+        }
+        installing = false
+
+        // A failed install used to move on to the next stage anyway, leaving
+        // the x86_64 Wine unable to start ("Bad CPU type in executable").
+        guard successful else { return }
+
+        try? await Task.sleep(for: .seconds(2))
+        proceed()
     }
 
     @MainActor
