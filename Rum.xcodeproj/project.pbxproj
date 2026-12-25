@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E0E4CCE3BA6ECECF0BBC867B /* AddDriveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F39D4ABF87C8B29A3E0F96 /* AddDriveView.swift */; };
+		EFB147B547359BE81CC41586 /* WineConfigView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D41CE473423139147D46ACA /* WineConfigView.swift */; };
+		B447116B567ED906FB3AFD4E /* WineConfigView+Applications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E8C038924FED23A09F60F0F /* WineConfigView+Applications.swift */; };
+		5A0CC0E0244DD98F789D716A /* WineConfigView+Drives.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62665A621863CCAEC770678D /* WineConfigView+Drives.swift */; };
+		D51860749FBBB6FD60B8AF06 /* WineConfigView+Graphics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E11D49CCCEB8C406741986A /* WineConfigView+Graphics.swift */; };
+		588CA46E713FDFC49F0802D5 /* WineConfigView+Libraries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24294D86E7914277995BA3BE /* WineConfigView+Libraries.swift */; };
 		6330DD962B1B0EA4007A625A /* RenameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6330DD952B1B0EA4007A625A /* RenameView.swift */; };
 		6365C4C12B1AA69D00AAE1FD /* Animation+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6365C4C02B1AA69D00AAE1FD /* Animation+Extensions.swift */; };
 		6365C4C32B1AA8CD00AAE1FD /* BottleListEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6365C4C22B1AA8CD00AAE1FD /* BottleListEntry.swift */; };
@@ -161,6 +167,12 @@
 		AB0BCABC2B61036E00E21C31 /* RunningProcessesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningProcessesView.swift; sourceTree = "<group>"; };
 		DB696FC72AFAE5DA0037EB2F /* PinCreationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinCreationView.swift; sourceTree = "<group>"; };
 		EEA5A2452A31DD65008274AE /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		B3F39D4ABF87C8B29A3E0F96 /* AddDriveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AddDriveView.swift"; sourceTree = "<group>"; };
+		1D41CE473423139147D46ACA /* WineConfigView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WineConfigView.swift"; sourceTree = "<group>"; };
+		2E8C038924FED23A09F60F0F /* WineConfigView+Applications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WineConfigView+Applications.swift"; sourceTree = "<group>"; };
+		62665A621863CCAEC770678D /* WineConfigView+Drives.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WineConfigView+Drives.swift"; sourceTree = "<group>"; };
+		1E11D49CCCEB8C406741986A /* WineConfigView+Graphics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WineConfigView+Graphics.swift"; sourceTree = "<group>"; };
+		24294D86E7914277995BA3BE /* WineConfigView+Libraries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WineConfigView+Libraries.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -254,6 +266,12 @@
 				6365C4C22B1AA8CD00AAE1FD /* BottleListEntry.swift */,
 				6E50D98429CDF25B008C39F6 /* BottleCreationView.swift */,
 				6E355E5729D78249002D83BE /* ConfigView.swift */,
+				B3F39D4ABF87C8B29A3E0F96 /* AddDriveView.swift */,
+				1D41CE473423139147D46ACA /* WineConfigView.swift */,
+				2E8C038924FED23A09F60F0F /* WineConfigView+Applications.swift */,
+				62665A621863CCAEC770678D /* WineConfigView+Drives.swift */,
+				1E11D49CCCEB8C406741986A /* WineConfigView+Graphics.swift */,
+				24294D86E7914277995BA3BE /* WineConfigView+Libraries.swift */,
 				6E182FC92B0BF64E00AADE81 /* WinetricksView.swift */,
 				AB0BCABC2B61036E00E21C31 /* RunningProcessesView.swift */,
 				6E17B6422AF3FD6E00831173 /* Pins */,
@@ -596,6 +614,12 @@
 				DB696FC82AFAE5DA0037EB2F /* PinCreationView.swift in Sources */,
 				6E7C07BE2AAE7B0100F6E66B /* ProgramShortcut.swift in Sources */,
 				6E355E5829D78249002D83BE /* ConfigView.swift in Sources */,
+				E0E4CCE3BA6ECECF0BBC867B /* AddDriveView.swift in Sources */,
+				EFB147B547359BE81CC41586 /* WineConfigView.swift in Sources */,
+				B447116B567ED906FB3AFD4E /* WineConfigView+Applications.swift in Sources */,
+				5A0CC0E0244DD98F789D716A /* WineConfigView+Drives.swift in Sources */,
+				D51860749FBBB6FD60B8AF06 /* WineConfigView+Graphics.swift in Sources */,
+				588CA46E713FDFC49F0802D5 /* WineConfigView+Libraries.swift in Sources */,
 				63FFDE862ADF0C7700178665 /* BottomBar.swift in Sources */,
 				6E6C0CF62A419A8300356232 /* RumWineDownloadView.swift in Sources */,
 				6365C4C32B1AA8CD00AAE1FD /* BottleListEntry.swift in Sources */,
