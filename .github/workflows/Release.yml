@@ -31,7 +31,7 @@ jobs:
           xcodebuild -project Rum.xcodeproj \
             -scheme Rum \
             -configuration Release \
-            -derivedDataPath build \
+            -derivedDataPath "$RUNNER_TEMP/rum-build" \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
@@ -39,7 +39,7 @@ jobs:
 
       - name: Package
         run: |
-          app=build/Build/Products/Release/Rum.app
+          app="$RUNNER_TEMP/rum-build/Build/Products/Release/Rum.app"
           test -d "$app"
           ditto -c -k --keepParent "$app" Rum.zip
           ls -l Rum.zip
